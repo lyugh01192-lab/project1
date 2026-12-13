@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toon Tussle</title>
+<meta name="claude:search" content="Toon Tussle is a 2D cartoon arcade fighting game played in the browser. Pick one of 11 original fighters, battle through 10 animated stages to a final boss in Story Mode, or fight a friend in local Versus Mode. Supports keyboard and Xbox controllers with remapping and a live controller test screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #1a1022; overflow: hidden; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, #3c1a4f, #1a1022 70%); }
+  #game { width: min(100vw, calc(100vh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; display: block; image-rendering: auto; outline: none; border-radius: 6px; box-shadow: 0 10px 40px rgba(0,0,0,.5); cursor: pointer; }
+  #fs { position: absolute; top: 10px; right: 10px; z-index: 2; font: 700 14px "Nunito", system-ui, sans-serif; color: #fff; background: rgba(26,16,34,.7); border: 2px solid rgba(255,255,255,.6); border-radius: 10px; padding: 8px 12px; min-height: 40px; cursor: pointer; opacity: 0; transition: opacity .3s; }
+  #fs.show, #fs:focus-visible { opacity: 1; }
+  #fs:hover, #fs:focus-visible { background: #ffd166; color: #1a1022; outline: none; }
+  noscript { color: #fff; font: 18px sans-serif; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720" tabindex="0" aria-label="Toon Tussle game screen"></canvas>
+  <button id="fs" type="button">Fullscreen</button>
+  <noscript>This game needs JavaScript.</noscript>
+</div>
+<script>{ const b = document.getElementById('fs'); let h; const show = () => { b.classList.add('show'); clearTimeout(h); h = setTimeout(() => b.classList.remove('show'), 2500); }; window.addEventListener('mousemove', show); show(); }</script>
+<script src="js/core.js"></script>
+<script src="js/input.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/data.js"></script>
+<script src="js/render.js"></script>
+<script src="js/stages.js"></script>
+<script src="js/fighter.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/match.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
